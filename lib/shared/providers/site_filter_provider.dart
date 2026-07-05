@@ -1,11 +1,4 @@
-import 'package:riverpod/riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 /// null = "All sites"
-class _SiteFilterNotifier extends Notifier<int?> {
-  @override
-  int? build() => null;
-}
-
-final siteFilterProvider = NotifierProvider<_SiteFilterNotifier, int?>(
-  _SiteFilterNotifier.new,
-);
+final siteFilterProvider = StateProvider<int?>((ref) => null);
