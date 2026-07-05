@@ -20,4 +20,14 @@ class Profile {
         'full_name': fullName,
         'preferred_site_id': preferredSiteId,
       };
+
+  @override
+  bool operator ==(Object other) =>
+      other is Profile &&
+      other.id == id &&
+      other.fullName == fullName &&
+      other.preferredSiteId == preferredSiteId;
+
+  @override
+  int get hashCode => Object.hash(id, fullName, preferredSiteId);
 }
