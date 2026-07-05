@@ -4,9 +4,27 @@ import 'package:go_router/go_router.dart';
 import 'core/router.dart';
 import 'core/supabase_client.dart';
 import 'core/theme.dart';
+import 'features/auth/accept_invite_screen.dart';
 import 'features/auth/auth_provider.dart';
 import 'features/auth/login_screen.dart';
+import 'features/auth/signup_screen.dart';
+import 'features/members/members_screen.dart';
+import 'features/organizations/create_organization_screen.dart';
 import 'shared/widgets/app_shell.dart';
+import 'shared/widgets/org_gate.dart';
+
+/// Wraps [child] in [OrgGate] + [AppShell] — the shape shared by every
+/// authenticated, org-scoped route.
+Widget _shellRoute(String path, Widget child) => Consumer(
+      builder: (context, ref, _) => OrgGate(
+        child: AppShell(
+          currentPath: path,
+          onNavigate: (target) => context.go(target),
+          onSignOut: () => ref.read(authControllerProvider.notifier).signOut(),
+          child: child,
+        ),
+      ),
+    );
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,16 +51,26 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(path: '/signup', builder: (context, state) => const SignupScreen()),
+      GoRoute(
+        path: '/accept-invite',
+        builder: (context, state) => const AcceptInviteScreen(),
+      ),
       GoRoute(
         path: '/',
-        builder: (context, state) => Consumer(
-          builder: (context, ref, _) => AppShell(
-            currentPath: '/',
-            onNavigate: (path) => context.go(path),
-            onSignOut: () => ref.read(authControllerProvider.notifier).signOut(),
-            child: const Center(child: Text('Dashboard — coming in the next phase')),
-          ),
+        builder: (context, state) => _shellRoute(
+          '/',
+          const Center(child: Text('Dashboard — coming in the next phase')),
         ),
+      ),
+      GoRoute(
+        path: '/organizations/new',
+        builder: (context, state) =>
+            _shellRoute('/organizations/new', const CreateOrganizationScreen()),
+      ),
+      GoRoute(
+        path: '/members',
+        builder: (context, state) => _shellRoute('/members', const MembersScreen()),
       ),
     ],
   );
