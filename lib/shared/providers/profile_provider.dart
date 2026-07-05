@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/supabase_client.dart';
+import '../../features/auth/auth_provider.dart';
 import '../models/profile.dart';
 
 abstract class ProfileRepository {
@@ -23,6 +24,7 @@ final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
 });
 
 final currentUserIdProvider = Provider<String?>((ref) {
+  ref.watch(authStateProvider);
   return AppSupabase.client.auth.currentUser?.id;
 });
 
