@@ -1,5 +1,7 @@
 # Team Members (Invite-Only Access) Implementation Plan
 
+> **SUPERSEDED (2026-07-05):** Replaced by the multi-tenant organizations design — see `docs/superpowers/specs/2026-07-05-multi-tenant-organizations-design.md` and `docs/superpowers/plans/2026-07-05-multi-tenant-organizations.md`. Kept for historical reference; do not implement.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace manual Supabase-dashboard account creation with an in-app, invite-only team access model: Admins invite teammates by email from a new Members screen; invited users set their password via a dedicated accept-invite screen; two roles (Admin/Member) gate who can manage membership.

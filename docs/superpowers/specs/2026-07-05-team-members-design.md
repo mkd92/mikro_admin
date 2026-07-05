@@ -1,4 +1,7 @@
 # Team Members (Invite-Only Access) — Design Spec
+
+> **SUPERSEDED (2026-07-05):** Replaced by the multi-tenant organizations design — see `docs/superpowers/specs/2026-07-05-multi-tenant-organizations-design.md` and `docs/superpowers/plans/2026-07-05-multi-tenant-organizations.md`. Kept for historical reference; do not implement.
+
 **Date:** 2026-07-05
 **Project:** Banyam Mikro Supply Platforms Pvt. Ltd. — mikro Cheque Tracker
 **Scope:** Replace "accounts created manually in Supabase dashboard" with an in-app, invite-based team access model. Single workspace only — not multi-tenant.
