@@ -24,6 +24,7 @@ class Cheque {
     this.notes,
     this.reconciled = false,
     this.reconciledDate,
+    required this.organizationId,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -50,6 +51,7 @@ class Cheque {
   final String? notes;
   final bool reconciled;
   final DateTime? reconciledDate;
+  final String organizationId;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -84,6 +86,7 @@ class Cheque {
         notes: json['notes'] as String?,
         reconciled: json['reconciled'] as bool? ?? false,
         reconciledDate: _parseNullableDate(json['reconciled_date']),
+        organizationId: json['organization_id'] as String,
         createdAt: DateTime.parse(json['created_at'] as String),
         updatedAt: DateTime.parse(json['updated_at'] as String),
       );
@@ -111,6 +114,7 @@ class Cheque {
         'notes': notes,
         'reconciled': reconciled,
         'reconciled_date': reconciledDate?.toIso8601String().split('T').first,
+        'organization_id': organizationId,
         'created_at': createdAt.toIso8601String(),
         'updated_at': updatedAt.toIso8601String(),
       };

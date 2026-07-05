@@ -30,6 +30,7 @@ Map<String, dynamic> _baseJson({
       'notes': 'Received today morning',
       'reconciled': false,
       'reconciled_date': null,
+      'organization_id': 'org-1',
       'created_at': '2026-07-03T08:00:00.000Z',
       'updated_at': '2026-07-03T08:00:00.000Z',
     };
