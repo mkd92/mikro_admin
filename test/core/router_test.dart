@@ -23,6 +23,14 @@ void main() {
     test('does not redirect logged-in users on other routes', () {
       expect(authRedirect(isLoggedIn: true, location: '/inward'), isNull);
     });
+
+    test('does not redirect when not logged in and already on /signup', () {
+      expect(authRedirect(isLoggedIn: false, location: '/signup'), isNull);
+    });
+
+    test('redirects logged-in users away from /signup to /', () {
+      expect(authRedirect(isLoggedIn: true, location: '/signup'), '/');
+    });
   });
 
   group('GoRouterRefreshStream', () {

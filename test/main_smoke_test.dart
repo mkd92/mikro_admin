@@ -26,6 +26,16 @@ class FakeAuthRepository implements AuthRepository {
   Future<String?> signIn({required String email, required String password}) async => null;
 
   @override
+  Future<String?> signUp({
+    required String email,
+    required String password,
+    required String fullName,
+  }) async => null;
+
+  @override
+  Future<String?> updatePassword(String password) async => null;
+
+  @override
   Future<void> signOut() async {}
 }
 

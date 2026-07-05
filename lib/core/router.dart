@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 
 /// Returns the path to redirect to, or null if [location] is already valid.
 String? authRedirect({required bool isLoggedIn, required String location}) {
-  final isLoggingIn = location == '/login';
-  if (!isLoggedIn && !isLoggingIn) return '/login';
-  if (isLoggedIn && isLoggingIn) return '/';
+  final isPublicRoute = location == '/login' || location == '/signup';
+  if (!isLoggedIn && !isPublicRoute) return '/login';
+  if (isLoggedIn && isPublicRoute) return '/';
   return null;
 }
 

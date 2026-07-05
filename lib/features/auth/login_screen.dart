@@ -1,6 +1,7 @@
 // lib/features/auth/login_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
 import 'auth_provider.dart';
 
@@ -83,6 +84,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             )
                           : const Text('Sign in'),
                     ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextButton(
+                    onPressed: () => context.go('/signup'),
+                    child: const Text('Need an account? Sign up'),
                   ),
                 ],
               ),

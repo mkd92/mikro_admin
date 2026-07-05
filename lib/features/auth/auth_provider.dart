@@ -25,6 +25,30 @@ class AuthController extends StateNotifier<AsyncValue<void>> {
         : AsyncValue.error(error, StackTrace.current);
   }
 
+  Future<void> signUp({
+    required String email,
+    required String password,
+    required String fullName,
+  }) async {
+    state = const AsyncValue.loading();
+    final error = await _repo.signUp(
+      email: email,
+      password: password,
+      fullName: fullName,
+    );
+    state = error == null
+        ? const AsyncValue.data(null)
+        : AsyncValue.error(error, StackTrace.current);
+  }
+
+  Future<void> updatePassword(String password) async {
+    state = const AsyncValue.loading();
+    final error = await _repo.updatePassword(password);
+    state = error == null
+        ? const AsyncValue.data(null)
+        : AsyncValue.error(error, StackTrace.current);
+  }
+
   Future<void> signOut() => _repo.signOut();
 }
 
